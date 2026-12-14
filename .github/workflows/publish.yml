@@ -1,0 +1,37 @@
+name: Publish extension
+
+# Bump "version" in package.json and push to main: this publishes it.
+# Pushes that don't change the version are skipped (--skip-duplicate).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Package
+        run: npx --yes @vscode/vsce package
+
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --skip-duplicate --packagePath *.vsix
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+
+      - name: Tag and attach .vsix to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release create "v$VERSION" *.vsix --title "v$VERSION" --generate-notes
+          fi

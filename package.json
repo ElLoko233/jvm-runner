@@ -1,0 +1,801 @@
+{
+  "name": "jvm-runner",
+  "displayName": "JVM Runner (Java / Kotlin / Android)",
+  "description": "Build and run Java & Kotlin projects (Gradle, Maven, plain sources, Android) with a device picker and an Android Studio style Logcat.",
+  "version": "0.4.1",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ElLoko233/jvm-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ElLoko233/jvm-runner/issues"
+  },
+  "homepage": "https://github.com/ElLoko233/jvm-runner#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "workspaceContains:**/build.gradle",
+    "workspaceContains:**/build.gradle.kts",
+    "workspaceContains:**/settings.gradle",
+    "workspaceContains:**/settings.gradle.kts",
+    "workspaceContains:**/pom.xml",
+    "onLanguage:java",
+    "onLanguage:kotlin"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jvmRunner.run",
+        "title": "Run",
+        "category": "JVM Runner",
+        "icon": "$(play)"
+      },
+      {
+        "command": "jvmRunner.debug",
+        "title": "Debug",
+        "category": "JVM Runner",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "jvmRunner.attachDebugger",
+        "title": "Attach Debugger to Running Android App",
+        "category": "JVM Runner",
+        "icon": "$(debug-connect)"
+      },
+      {
+        "command": "jvmRunner.build",
+        "title": "Build",
+        "category": "JVM Runner",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "jvmRunner.clean",
+        "title": "Clean",
+        "category": "JVM Runner",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "jvmRunner.stop",
+        "title": "Stop",
+        "category": "JVM Runner",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "jvmRunner.selectProject",
+        "title": "Select Project",
+        "category": "JVM Runner"
+      },
+      {
+        "command": "jvmRunner.selectConfig",
+        "title": "Select Run Configuration / Build Variant",
+        "category": "JVM Runner"
+      },
+      {
+        "command": "jvmRunner.selectMainClass",
+        "title": "Select Main Class",
+        "category": "JVM Runner"
+      },
+      {
+        "command": "jvmRunner.rescan",
+        "title": "Rescan Projects",
+        "category": "JVM Runner",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "jvmRunner.selectDevice",
+        "title": "Select Device",
+        "category": "JVM Runner",
+        "icon": "$(check)"
+      },
+      {
+        "command": "jvmRunner.refreshDevices",
+        "title": "Refresh Devices",
+        "category": "JVM Runner",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "jvmRunner.launchAvd",
+        "title": "Launch Emulator",
+        "category": "JVM Runner",
+        "icon": "$(play)"
+      },
+      {
+        "command": "jvmRunner.deviceShell",
+        "title": "Open adb Shell",
+        "category": "JVM Runner",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "jvmRunner.uninstallApp",
+        "title": "Uninstall App From Device",
+        "category": "JVM Runner"
+      },
+      {
+        "command": "jvmRunner.showLogcat",
+        "title": "Show Logcat",
+        "category": "JVM Runner",
+        "icon": "$(output)"
+      },
+      {
+        "command": "jvmRunner.clearLogcat",
+        "title": "Clear Logcat",
+        "category": "JVM Runner",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "jvmRunner.restartLogcat",
+        "title": "Restart Logcat",
+        "category": "JVM Runner",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "jvmRunner.runApp",
+        "title": "Build & Run App on Device",
+        "category": "JVM Runner",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "jvmRunner.debugApp",
+        "title": "Build & Debug App on Device",
+        "category": "JVM Runner",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "jvmRunner.runProject",
+        "title": "Build & Run Project",
+        "category": "JVM Runner",
+        "icon": "$(play)"
+      },
+      {
+        "command": "jvmRunner.debugProject",
+        "title": "Build & Debug Project",
+        "category": "JVM Runner",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "jvmRunner.deviceActions",
+        "title": "Device Actions…",
+        "category": "JVM Runner",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "jvmRunner.screenshot",
+        "title": "Take Device Screenshot",
+        "category": "JVM Runner",
+        "icon": "$(device-camera)"
+      },
+      {
+        "command": "jvmRunner.screenRecord",
+        "title": "Record Device Screen (Start / Stop)",
+        "category": "JVM Runner",
+        "icon": "$(record)"
+      },
+      {
+        "command": "jvmRunner.restartApp",
+        "title": "Restart App",
+        "category": "JVM Runner",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "jvmRunner.forceStopApp",
+        "title": "Force-Stop App",
+        "category": "JVM Runner",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "jvmRunner.clearAppData",
+        "title": "Clear App Data",
+        "category": "JVM Runner",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "jvmRunner.permissions",
+        "title": "App Permissions…",
+        "category": "JVM Runner",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "jvmRunner.deviceSettings",
+        "title": "Device Settings (Dark Mode, Airplane Mode, Animations…)",
+        "category": "JVM Runner",
+        "icon": "$(settings)"
+      },
+      {
+        "command": "jvmRunner.ports",
+        "title": "Port Forwarding to This PC (adb reverse)…",
+        "category": "JVM Runner",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "jvmRunner.wifi",
+        "title": "Wireless Debugging (Pair / Connect)…",
+        "category": "JVM Runner",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "jvmRunner.launchOptions",
+        "title": "Launch Options (Activity, Deep Link, Extras)…",
+        "category": "JVM Runner",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "jvmRunner.openDatabase",
+        "title": "Open App Database",
+        "category": "JVM Runner",
+        "icon": "$(database)"
+      },
+      {
+        "command": "jvmRunner.apkInfo",
+        "title": "APK Size & Contents",
+        "category": "JVM Runner",
+        "icon": "$(package)"
+      },
+      {
+        "command": "jvmRunner.crashReports",
+        "title": "Show Crash Reports",
+        "category": "JVM Runner",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "jvmRunner.runTest",
+        "title": "Run Test",
+        "category": "JVM Runner"
+      },
+      {
+        "command": "jvmRunner.files.open",
+        "title": "Open",
+        "category": "JVM Runner"
+      },
+      {
+        "command": "jvmRunner.files.save",
+        "title": "Save to Computer…",
+        "category": "JVM Runner",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "jvmRunner.files.upload",
+        "title": "Upload Files Here…",
+        "category": "JVM Runner",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "jvmRunner.files.delete",
+        "title": "Delete from Device",
+        "category": "JVM Runner",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "jvmRunner.files.refresh",
+        "title": "Refresh Device Files",
+        "category": "JVM Runner",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jvmRunner",
+          "title": "JVM Runner",
+          "icon": "media/icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "jvmRunnerPanel",
+          "title": "Logcat",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "jvmRunner": [
+        {
+          "id": "jvmRunner.project",
+          "name": "Project"
+        },
+        {
+          "id": "jvmRunner.devices",
+          "name": "Devices"
+        },
+        {
+          "id": "jvmRunner.files",
+          "name": "Device Files",
+          "visibility": "collapsed"
+        }
+      ],
+      "jvmRunnerPanel": [
+        {
+          "id": "jvmRunner.logcat",
+          "name": "Logcat",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "jvmRunner.run",
+          "when": "view == jvmRunner.project",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jvmRunner.debug",
+          "when": "view == jvmRunner.project",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jvmRunner.build",
+          "when": "view == jvmRunner.project",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jvmRunner.stop",
+          "when": "view == jvmRunner.project",
+          "group": "navigation@3"
+        },
+        {
+          "command": "jvmRunner.rescan",
+          "when": "view == jvmRunner.project",
+          "group": "navigation@4"
+        },
+        {
+          "command": "jvmRunner.clean",
+          "when": "view == jvmRunner.project"
+        },
+        {
+          "command": "jvmRunner.refreshDevices",
+          "when": "view == jvmRunner.devices",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jvmRunner.showLogcat",
+          "when": "view == jvmRunner.devices",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jvmRunner.clearLogcat",
+          "when": "view == jvmRunner.logcat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jvmRunner.restartLogcat",
+          "when": "view == jvmRunner.logcat",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jvmRunner.attachDebugger",
+          "when": "view == jvmRunner.project"
+        },
+        {
+          "command": "jvmRunner.deviceActions",
+          "when": "view == jvmRunner.devices",
+          "group": "navigation@0"
+        },
+        {
+          "command": "jvmRunner.wifi",
+          "when": "view == jvmRunner.devices",
+          "group": "navigation@3"
+        },
+        {
+          "command": "jvmRunner.files.refresh",
+          "when": "view == jvmRunner.files",
+          "group": "navigation"
+        },
+        {
+          "command": "jvmRunner.launchOptions",
+          "when": "view == jvmRunner.project"
+        },
+        {
+          "command": "jvmRunner.apkInfo",
+          "when": "view == jvmRunner.project"
+        },
+        {
+          "command": "jvmRunner.crashReports",
+          "when": "view == jvmRunner.project"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "jvmRunner.selectDevice",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "inline@1"
+        },
+        {
+          "command": "jvmRunner.deviceShell",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "inline@2"
+        },
+        {
+          "command": "jvmRunner.launchAvd",
+          "when": "view == jvmRunner.devices && viewItem == avd",
+          "group": "inline"
+        },
+        {
+          "command": "jvmRunner.screenshot",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "1_capture@1"
+        },
+        {
+          "command": "jvmRunner.screenRecord",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "1_capture@2"
+        },
+        {
+          "command": "jvmRunner.restartApp",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "2_app@1"
+        },
+        {
+          "command": "jvmRunner.forceStopApp",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "2_app@2"
+        },
+        {
+          "command": "jvmRunner.clearAppData",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "2_app@3"
+        },
+        {
+          "command": "jvmRunner.permissions",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "2_app@4"
+        },
+        {
+          "command": "jvmRunner.openDatabase",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "2_app@5"
+        },
+        {
+          "command": "jvmRunner.uninstallApp",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "2_app@6"
+        },
+        {
+          "command": "jvmRunner.deviceSettings",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "3_device@1"
+        },
+        {
+          "command": "jvmRunner.ports",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "3_device@2"
+        },
+        {
+          "command": "jvmRunner.wifi",
+          "when": "view == jvmRunner.devices && viewItem == device",
+          "group": "3_device@3"
+        },
+        {
+          "command": "jvmRunner.files.save",
+          "when": "view == jvmRunner.files && viewItem == dfile",
+          "group": "inline"
+        },
+        {
+          "command": "jvmRunner.files.save",
+          "when": "view == jvmRunner.files && viewItem =~ /^(dfile|ddir)$/",
+          "group": "1@1"
+        },
+        {
+          "command": "jvmRunner.files.upload",
+          "when": "view == jvmRunner.files && viewItem =~ /^(ddir|droot)$/",
+          "group": "1@2"
+        },
+        {
+          "command": "jvmRunner.files.delete",
+          "when": "view == jvmRunner.files && viewItem =~ /^(dfile|ddir)$/",
+          "group": "2@1"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "command": "jvmRunner.runApp",
+          "when": "jvmRunner.kind == android && resourceExtname =~ /\\.(java|kt|kts|xml|gradle)$/",
+          "group": "navigation@0"
+        },
+        {
+          "command": "jvmRunner.debugApp",
+          "when": "jvmRunner.kind == android && resourceExtname =~ /\\.(java|kt|kts|xml|gradle)$/",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jvmRunner.runProject",
+          "when": "jvmRunner.active && jvmRunner.kind != android && resourceExtname =~ /\\.(java|kt|kts|xml|gradle)$/",
+          "group": "navigation@0"
+        },
+        {
+          "command": "jvmRunner.debugProject",
+          "when": "jvmRunner.active && jvmRunner.kind != android && resourceExtname =~ /\\.(java|kt|kts|xml|gradle)$/",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "jvmRunner.runTest",
+          "when": "false"
+        },
+        {
+          "command": "jvmRunner.files.open",
+          "when": "false"
+        },
+        {
+          "command": "jvmRunner.files.save",
+          "when": "false"
+        },
+        {
+          "command": "jvmRunner.files.upload",
+          "when": "false"
+        },
+        {
+          "command": "jvmRunner.files.delete",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "jvmRunner.run",
+        "key": "shift+f10",
+        "when": "jvmRunner.active"
+      },
+      {
+        "command": "jvmRunner.build",
+        "key": "ctrl+f9",
+        "mac": "cmd+f9",
+        "when": "jvmRunner.active"
+      },
+      {
+        "command": "jvmRunner.stop",
+        "key": "ctrl+f2",
+        "mac": "cmd+f2",
+        "when": "jvmRunner.active"
+      },
+      {
+        "command": "jvmRunner.debug",
+        "key": "shift+f9",
+        "when": "jvmRunner.active"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "jvmRunner",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Internal run id"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "jvmRunner-kotlin-error",
+        "owner": "jvm-runner",
+        "source": "kotlin",
+        "fileLocation": "absolute",
+        "severity": "error",
+        "pattern": {
+          "regexp": "^e: (?:file://(?:/(?=[A-Za-z]:))?)?(.+?\\.kts?):(\\d+):(\\d+):? (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "name": "jvmRunner-kotlin-warning",
+        "owner": "jvm-runner",
+        "source": "kotlin",
+        "fileLocation": "absolute",
+        "severity": "warning",
+        "pattern": {
+          "regexp": "^w: (?:file://(?:/(?=[A-Za-z]:))?)?(.+?\\.kts?):(\\d+):(\\d+):? (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "name": "jvmRunner-kotlin-legacy",
+        "owner": "jvm-runner",
+        "source": "kotlin",
+        "fileLocation": "absolute",
+        "severity": "error",
+        "pattern": {
+          "regexp": "^(?:e|\\[ERROR\\]|error): (.+?\\.kts?): \\((\\d+), (\\d+)\\):? (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "name": "jvmRunner-javac-error",
+        "owner": "jvm-runner",
+        "source": "javac",
+        "fileLocation": "absolute",
+        "severity": "error",
+        "pattern": {
+          "regexp": "^(.+?\\.java):(\\d+): error: (.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      },
+      {
+        "name": "jvmRunner-javac-warning",
+        "owner": "jvm-runner",
+        "source": "javac",
+        "fileLocation": "absolute",
+        "severity": "warning",
+        "pattern": {
+          "regexp": "^(.+?\\.java):(\\d+): warning: (.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      },
+      {
+        "name": "jvmRunner-maven-error",
+        "owner": "jvm-runner",
+        "source": "maven",
+        "fileLocation": "absolute",
+        "severity": "error",
+        "pattern": {
+          "regexp": "^\\[ERROR\\] (.+?\\.(?:java|kt)):\\[(\\d+),(\\d+)\\] (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "name": "jvmRunner-maven-warning",
+        "owner": "jvm-runner",
+        "source": "maven",
+        "fileLocation": "absolute",
+        "severity": "warning",
+        "pattern": {
+          "regexp": "^\\[WARNING\\] (.+?\\.(?:java|kt)):\\[(\\d+),(\\d+)\\] (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        }
+      },
+      {
+        "name": "jvmRunner-aapt",
+        "owner": "jvm-runner",
+        "source": "aapt",
+        "fileLocation": "absolute",
+        "severity": "error",
+        "pattern": {
+          "regexp": "^(?:ERROR|error): ?(.+?\\.xml):(\\d+): (?:AAPT: )?(?:error: )?(.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      }
+    ],
+    "configuration": {
+      "title": "JVM Runner",
+      "properties": {
+        "jvmRunner.javaHome": {
+          "type": "string",
+          "default": "",
+          "description": "JDK used for builds (JAVA_HOME). Empty = automatic: Android projects use the JDK bundled with Android Studio (as Android Studio does); other projects use your JAVA_HOME, then the bundled JDK, then java on PATH."
+        },
+        "jvmRunner.sdkPath": {
+          "type": "string",
+          "default": "",
+          "description": "Android SDK location. Empty = local.properties, ANDROID_HOME, or the default install location."
+        },
+        "jvmRunner.gradleArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "--console=plain"
+          ],
+          "description": "Extra arguments passed to every Gradle invocation."
+        },
+        "jvmRunner.mavenArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments passed to every Maven invocation."
+        },
+        "jvmRunner.devicePollInterval": {
+          "type": "number",
+          "default": 2000,
+          "description": "How often (ms) to check for connected Android devices."
+        },
+        "jvmRunner.logcat.backlog": {
+          "type": "number",
+          "default": 2000,
+          "description": "How many existing log lines to load when Logcat connects."
+        },
+        "jvmRunner.logcat.maxLines": {
+          "type": "number",
+          "default": 50000,
+          "description": "Maximum number of log lines kept in memory."
+        },
+        "jvmRunner.logcat.clearOnRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Clear Logcat every time the app is launched."
+        },
+        "jvmRunner.logcat.showOnRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reveal the Logcat panel after launching an Android app."
+        },
+        "jvmRunner.debugger": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "java",
+            "intellij_jvm"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Kotlin debugger when the active editor is a Kotlin file and the JetBrains Kotlin extension is installed, otherwise the Java debugger.",
+            "Debugger for Java (vscjava.vscode-java-debug) - breakpoints in .java files.",
+            "JetBrains Kotlin extension debugger - breakpoints in .kt files."
+          ],
+          "description": "Which debug engine attaches to the app. A JVM accepts only one debugger at a time."
+        },
+        "jvmRunner.colorOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Colour build output (errors, warnings, tasks, success). Colours come from the terminal palette of the active colour theme."
+        },
+        "jvmRunner.captureDir": {
+          "type": "string",
+          "default": "",
+          "description": "Folder for screenshots, recordings, crash reports, exported logs and pulled databases. Empty = \"jvm-runner\" in your home folder."
+        },
+        "jvmRunner.crashCatcher": {
+          "type": "boolean",
+          "default": true,
+          "description": "Watch the selected device in the background and save a crash report whenever your app crashes."
+        },
+        "jvmRunner.reversePorts": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "default": [
+            8080,
+            3000,
+            5000,
+            8000
+          ],
+          "description": "Port presets offered by \"Port Forwarding to This PC\"."
+        },
+        "jvmRunner.reverseOnRun": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "default": [],
+          "description": "Ports forwarded to this PC automatically every time the app is launched."
+        }
+      }
+    }
+  }
+}
